@@ -1,0 +1,175 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Core System Colors */
+    --color-background: #000000; /* black */
+    --color-foreground: #ffffff; /* white */
+    --color-border: #2a2a2a; /* gray-800 */
+    --color-input: #1a1a1a; /* gray-900 */
+    --color-ring: #00d4ff; /* cyan-400 */
+    
+    /* Card & Surface Colors */
+    --color-card: #1a1a1a; /* gray-900 */
+    --color-card-foreground: #ffffff; /* white */
+    --color-popover: #2a2a2a; /* gray-800 */
+    --color-popover-foreground: #ffffff; /* white */
+    
+    /* Muted Colors */
+    --color-muted: #2a2a2a; /* gray-800 */
+    --color-muted-foreground: #a0a0a0; /* gray-400 */
+    
+    /* Brand Primary Colors */
+    --color-primary: #0a0a0a; /* gray-950 */
+    --color-primary-foreground: #ffffff; /* white */
+    --color-secondary: #1a1a1a; /* gray-900 */
+    --color-secondary-foreground: #ffffff; /* white */
+    
+    /* Accent Colors */
+    --color-accent: #00d4ff; /* cyan-400 */
+    --color-accent-foreground: #000000; /* black */
+    
+    /* Status Colors */
+    --color-success: #39ff14; /* lime-400 */
+    --color-success-foreground: #000000; /* black */
+    --color-warning: #ffaa00; /* orange-400 */
+    --color-warning-foreground: #000000; /* black */
+    --color-error: #ff4444; /* red-500 */
+    --color-error-foreground: #ffffff; /* white */
+    --color-destructive: #ff4444; /* red-500 */
+    --color-destructive-foreground: #ffffff; /* white */
+    
+    /* Dawn Light Brand Colors */
+    --color-cyber-primary: #00ffff; /* cyan-500 */
+    --color-cyber-secondary: #39ff14; /* lime-400 */
+    --color-cyber-surface: #2a2a2a; /* gray-800 */
+    --color-cyber-text-primary: #ffffff; /* white */
+    --color-cyber-text-secondary: #a0a0a0; /* gray-400 */
+    --color-cyber-conversion: #ff6b35; /* orange-500 */
+    --color-cyber-trust: #4a90e2; /* blue-500 */
+    
+    /* Spacing System */
+    --spacing-xs: 0.5rem; /* 8px */
+    --spacing-sm: 0.75rem; /* 12px */
+    --spacing-md: 1.25rem; /* 20px */
+    --spacing-lg: 2rem; /* 32px */
+    --spacing-xl: 3.25rem; /* 52px */
+    
+    /* Border Radius */
+    --radius: 0.5rem;
+  }
+  
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  /* Typography Base Styles */
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+  
+  .font-sans {
+    font-family: 'Inter', sans-serif;
+  }
+  
+  /* Cybersecurity Brand Animations */
+  @keyframes matrix-rain {
+    0% { transform: translateY(-100vh); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(100vh); opacity: 0; }
+  }
+  
+  @keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+  
+  @keyframes cursor-blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+  }
+  
+  @keyframes glow-pulse {
+    0%, 100% { box-shadow: 0 0 5px rgba(0, 212, 255, 0.3); }
+    50% { box-shadow: 0 0 20px rgba(0, 212, 255, 0.6); }
+  }
+  
+  @keyframes scan-line {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+  
+  @keyframes glitch {
+    0% { transform: translate(0); }
+    20% { transform: translate(-2px, 2px); }
+    40% { transform: translate(-2px, -2px); }
+    60% { transform: translate(2px, 2px); }
+    80% { transform: translate(2px, -2px); }
+    100% { transform: translate(0); }
+  }
+  
+  /* Utility Classes */
+  .cyber-glow {
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+  }
+  
+  .cyber-glow-hover:hover {
+    box-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+    transition: box-shadow 0.3s ease-out;
+  }
+  
+  .cyber-border {
+    border: 1px solid var(--color-accent);
+    box-shadow: 0 0 5px rgba(0, 212, 255, 0.3);
+  }
+  
+  .typing-animation {
+    overflow: hidden;
+    white-space: nowrap;
+    animation: typing 3s steps(40, end), cursor-blink 0.75s infinite;
+  }
+  
+  .matrix-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(0, 212, 255, 0.05) 50%, transparent 100%);
+    animation: scan-line 3s infinite;
+    pointer-events: none;
+  }
+  
+  .glitch-hover:hover {
+    animation: glitch 0.2s ease-in-out;
+  }
+  
+  /* Scrollbar Styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: var(--color-background);
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-accent);
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-cyber-primary);
+  }
+}
